@@ -13,7 +13,7 @@
 - ✅ three.js 本地化：js/three.min.js
 - ✅ 8 个 md 文档
 - ✅ preview.png 预览图
-- ✅ 本人手绘简笔画自画像头像（images/avatar-sketch.png，从原始截图裁出）
+- ✅ 加载页简笔画小人同款头像（images/avatar-runner.svg）
 - ✅ 首页简历手账（内容丰富，点击打开 index01.html）
 - ✅ 耳机盒推荐歌单：《Ditto》《才二十三》《临安初雨》
 - ✅ 5 张摄影作品（images/photos/，相机弹窗 + 作品集页 + 全文页）

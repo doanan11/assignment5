@@ -1,0 +1,227 @@
+/* =========================================================
+   二级页面统一样式 · 野餐垫暖黄绿主题
+   ========================================================= */
+:root{
+  --sun-hot:#EACB6B;
+  --blanket-1:#F7EACB;
+  --blanket-2:#EFDCB2;
+  --blanket-3:#E2C98C;
+  --text-dark:#3A4D2E;
+  --text-mid:#6B7E52;
+  --paper:#FBF7EC;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:var(--text-dark);line-height:1.7;min-height:100vh;
+  background:
+    radial-gradient(ellipse at 20% 10%,rgba(255,248,215,.5),transparent 45%),
+    radial-gradient(ellipse at 85% 80%,rgba(120,150,80,.25),transparent 45%),
+    linear-gradient(160deg,#dfe6c4 0%,#cdd9a9 45%,#b9cb90 100%);
+  background-attachment:fixed;
+  position:relative;
+}
+/* 亚麻纹理叠加 */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(120,95,50,.04) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(120,95,50,.04) 0 1px,transparent 1px 3px);
+}
+
+/* 顶部导航 */
+.topbar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:14px clamp(18px,4vw,52px);
+  background:rgba(250,246,232,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(160,140,80,.25);
+}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:20px;letter-spacing:.04em;color:#4a5e34;text-decoration:none}
+.brand .dot{color:#d8a94a}
+.topnav{display:flex;gap:4px;flex-wrap:wrap}
+.topnav a{
+  text-decoration:none;color:#5b6b48;font-size:13px;letter-spacing:.04em;
+  padding:6px 14px;border-radius:18px;transition:background .25s,color .25s;
+}
+.topnav a:hover,.topnav a.active{background:#6b7e52;color:#fffdf0}
+.topnav a.home{background:#e6d7a8;color:#4a5e34;font-weight:600}
+
+/* 内容容器 */
+.wrap{
+  position:relative;z-index:1;width:min(92vw,980px);margin:0 auto;
+  padding:clamp(30px,5vw,64px) 0 80px;
+}
+/* 纸张卡片 */
+.paper{
+  background:var(--paper);border-radius:14px;
+  padding:clamp(26px,4vw,52px);
+  box-shadow:0 18px 44px rgba(60,70,30,.18),0 2px 6px rgba(60,70,30,.12),inset 0 0 0 1px rgba(255,255,255,.6);
+  position:relative;margin-bottom:28px;
+}
+.paper::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(120,95,50,.02) 0 1px,transparent 1px 4px)}
+/* 页头 */
+.page-head{margin-bottom:8px}
+.page-head .en{font-family:Georgia,serif;font-style:italic;font-size:13px;letter-spacing:.18em;color:#9aa588}
+.page-head h1{font-size:clamp(28px,4vw,42px);letter-spacing:.05em;color:#3a4d2e;margin:4px 0 10px}
+.page-head .lead{font-size:15px;color:#6b7e52;max-width:640px}
+/* 简笔画头像 */
+.page-head.with-avatar{display:flex;align-items:center;gap:22px}
+.avatar{
+  width:clamp(88px,11vw,124px);height:clamp(88px,11vw,124px);
+  border-radius:50%;object-fit:cover;object-position:center;
+  background:#fff;flex:none;
+  border:3px solid #e6d9a8;
+  box-shadow:0 6px 16px rgba(70,80,35,.18),inset 0 0 0 4px #fff;
+}
+.head-text .who{font-size:15px;color:#7a8a55;margin-top:2px;letter-spacing:.1em}
+.about-me-row{display:flex;align-items:center;gap:22px}
+.about-me-row .avatar{width:clamp(76px,9vw,104px);height:clamp(76px,9vw,104px)}
+.divider{height:3px;width:64px;background:linear-gradient(90deg,#e0b95e,#e0b95e00);border-radius:2px;margin:18px 0 26px}
+
+/* 区块标题 */
+.sec-title{font-size:19px;color:#4a5e34;margin:30px 0 14px;display:flex;align-items:center;gap:10px}
+.sec-title::before{content:"";width:8px;height:8px;border-radius:50%;background:#e0b95e;flex:none}
+
+/* 段落与列表 */
+p{font-size:14.5px;color:#5b6b48;margin-bottom:12px}
+ul.clean{list-style:none;display:grid;gap:10px}
+ul.clean li{
+  font-size:14.5px;color:#5b6b48;padding-left:26px;position:relative;line-height:1.75;
+}
+ul.clean li::before{content:"✿";position:absolute;left:0;color:#c9a24a;font-size:13px}
+.tag{display:inline-block;font-size:11px;color:#7a8b63;border:1px solid #cdd6bf;border-radius:20px;padding:3px 12px;margin:0 6px 8px 0}
+a{color:#5e7a4a;text-decoration:underline;text-underline-offset:3px}
+
+/* 信息网格 */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.info-card{
+  background:linear-gradient(150deg,#faf4e2,#f3e8c9);border:1px solid #e6d7a8;
+  border-radius:10px;padding:18px 20px;
+}
+.info-card .k{font-size:12px;color:#9a8a5e;letter-spacing:.08em;margin-bottom:4px}
+.info-card .v{font-size:15px;color:#4a5e34;font-weight:600}
+
+/* 作品卡片 */
+.work{
+  background:linear-gradient(160deg,#faf6e8,#f2ead0);border:1px solid #e4d9b4;
+  border-radius:12px;padding:22px;margin-bottom:18px;
+  display:grid;grid-template-columns:210px 1fr;gap:22px;align-items:start;
+}
+.work .thumb{
+  display:block;position:relative;overflow:hidden;border-radius:9px;
+  background:#efe6cd;box-shadow:0 5px 14px rgba(60,70,30,.16);
+  text-decoration:none;
+}
+.work .thumb img{display:block;width:100%;height:auto;transition:transform .45s cubic-bezier(.2,.8,.25,1)}
+.work .thumb:hover img{transform:scale(1.045)}
+.work.w1 .thumb img,.work.w3 .thumb img,.work.w4 .thumb img{aspect-ratio:16 / 10;object-fit:cover}
+.work .thumb::after{
+  position:absolute;left:9px;top:9px;width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(250,246,232,.92);color:#4a5e34;
+  font-family:Georgia,serif;font-size:12px;font-weight:700;
+  box-shadow:0 2px 7px rgba(40,50,20,.28);letter-spacing:.02em;
+}
+.work.w1 .thumb::after{content:"01"}
+.work.w2 .thumb::after{content:"02"}
+.work.w3 .thumb::after{content:"03"}
+.work.w4 .thumb::after{content:"04"}
+.work .thumb{overflow:hidden}
+.work .thumb img{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px}
+.work h3{font-size:19px;color:#3e5230;margin-bottom:6px}
+.work p{font-size:13.5px;margin-bottom:8px}
+.work .meta{font-size:12.5px;color:#8a7a52;line-height:1.8}
+.work-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.wbtn{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+  padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;
+  background:#6b7e52;color:#fffdf0;transition:transform .25s,box-shadow .25s,background .25s;
+}
+.wbtn:hover{transform:translateY(-2px);background:#5c7045;box-shadow:0 8px 16px rgba(60,70,30,.2)}
+.wbtn.ghost{background:#efe2bf;color:#4a5e34;border:1px solid #dfcf9f}
+.wbtn.ghost:hover{background:#e7d7ad}
+.works-tip{
+  background:#f6efd9;border:1px dashed #d9c793;border-radius:10px;
+  padding:12px 16px;font-size:13px;color:#7a6a42;margin-bottom:20px;
+}
+
+/* 时间线 */
+.timeline{position:relative;padding-left:22px}
+.timeline::before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:#dcd0a6}
+.timeline .t{position:relative;margin-bottom:18px}
+.timeline .t::before{content:"";position:absolute;left:-21px;top:6px;width:10px;height:10px;border-radius:50%;background:#e0b95e;border:2px solid #fbf7ec}
+.timeline .t b{color:#4a5e34}
+
+/* 联系方式大按钮 */
+.contact-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  padding:12px 22px;border-radius:26px;font-size:14px;transition:transform .25s,box-shadow .25s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(60,70,30,.2)}
+.btn.primary{background:#6b7e52;color:#fffdf0}
+.btn.gold{background:#e6d7a8;color:#4a5e34}
+
+/* 页脚 */
+.foot{text-align:center;color:#8a9670;font-size:12px;padding:10px 0 30px;position:relative;z-index:1}
+.foot a{color:#8a9670}
+
+/* 摄影作品（瀑布流相册） */
+.photo-lead{
+  font-size:13px;color:#7d8b5f;background:#f6efd9;border:1px dashed #d9c793;
+  border-radius:10px;padding:11px 15px;margin-bottom:16px;
+}
+.photo-gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;align-items:start;margin-bottom:8px}
+.photo-gallery .ph{
+  display:block;position:relative;border-radius:12px;overflow:hidden;
+  background:#efe6cd;border:5px solid #fbf6e8;text-decoration:none;
+  box-shadow:0 8px 20px rgba(60,70,30,.16);
+}
+.photo-gallery .ph.p1,.photo-gallery .ph.p2{grid-column:span 3;aspect-ratio:4/3}
+.photo-gallery .ph.p3,.photo-gallery .ph.p4,.photo-gallery .ph.p5{grid-column:span 2;aspect-ratio:3/4}
+.photo-gallery .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.8,.25,1)}
+.photo-gallery .ph:hover img{transform:scale(1.05)}
+.photo-gallery .ph .cap{
+  position:absolute;left:0;right:0;bottom:0;padding:24px 12px 9px;
+  background:linear-gradient(180deg,transparent,rgba(30,24,12,.74));
+  color:#fff9ea;font-size:12.5px;font-weight:600;letter-spacing:.06em;
+  text-shadow:0 1px 3px rgba(0,0,0,.5);
+}
+@media (max-width:640px){
+  .photo-gallery{grid-template-columns:repeat(2,1fr);gap:10px}
+  .photo-gallery .ph.p1,.photo-gallery .ph.p2,.photo-gallery .ph.p3,.photo-gallery .ph.p4,.photo-gallery .ph.p5{grid-column:span 1}
+  .photo-gallery .ph{border-width:3px;border-radius:9px}
+  .photo-gallery .ph .cap{font-size:11.5px;padding:16px 8px 6px}
+}
+/* 仓库信息卡 */
+.repo-card{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:linear-gradient(150deg,#f8efd7,#ecdcb2);border:1px solid #ddc994;
+  border-radius:12px;padding:16px 18px;margin-top:14px;
+}
+.repo-card .rc-ico{
+  width:42px;height:42px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:#4c5f36;color:#fff8e6;font-size:19px;box-shadow:0 4px 10px rgba(50,60,25,.25);
+}
+.repo-card .rc-txt{flex:1;min-width:200px}
+.repo-card .rc-txt b{display:block;font-size:14px;color:#3f5230;letter-spacing:.03em}
+.repo-card .rc-txt span{font-size:12.5px;color:#7d724b;word-break:break-all;font-family:Georgia,serif}
+.repo-card .wbtn{flex:none}
+/* 推荐歌单列表 */
+.song-list{list-style:none;display:grid;gap:8px;max-width:520px}
+.song-list li{
+  display:flex;align-items:center;gap:12px;padding:10px 15px;border-radius:11px;
+  background:linear-gradient(150deg,#faf4e2,#f1e5c4);border:1px solid #e6d7a8;
+  font-size:14px;font-weight:600;color:#4c5f36;letter-spacing:.03em;
+}
+.song-list .n{font-family:Georgia,serif;font-size:11px;font-weight:400;color:#a58a52;letter-spacing:.08em}
+.song-list li::after{content:"♪";margin-left:auto;color:#c2a25e;font-size:13px}
+
+@media (max-width:640px){
+  .work{grid-template-columns:1fr;gap:14px}
+  .work .thumb{max-width:320px}
+  .topnav a{font-size:12px;padding:5px 10px}
+  .brand{font-size:17px}
+}

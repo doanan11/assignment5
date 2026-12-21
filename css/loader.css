@@ -1,0 +1,116 @@
+/* =========================================================
+   游戏加载画面：手绘小人奔跑（进入野餐垫前播放一次）
+   ========================================================= */
+.loader{
+  position:fixed;inset:0;z-index:9999;
+  background:#fbf8ee;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  transition:opacity .7s ease,visibility .7s ease;
+}
+.loader.done{opacity:0;visibility:hidden;pointer-events:none}
+
+/* 背景：手绘公园，轻微横向视差滚动 */
+.loader-scene{
+  position:absolute;inset:0;overflow:hidden;
+}
+.loader-bg{
+  position:absolute;left:-4%;top:0;
+  width:108%;height:100%;object-fit:cover;object-position:center 42%;
+  opacity:.96;
+  animation:bgDrift 3.2s linear;
+}
+@keyframes bgDrift{
+  from{transform:translateX(2.5%)}
+  to{transform:translateX(-2.5%)}
+}
+
+/* 小人：沿小路从左跑到中间偏右，边跑边轻微上下颠簸 */
+.runner{
+  position:absolute;left:0;bottom:22%;
+  width:clamp(96px,12vw,160px);height:auto;
+  transform:translateX(8vw);
+  animation:runAcross 3.2s cubic-bezier(.35,.02,.5,.98) forwards;
+  filter:drop-shadow(0 8px 5px rgba(60,70,30,.22));
+}
+@keyframes runAcross{
+  0%{transform:translateX(-8vw) translateY(0)}
+  15%{transform:translateX(4vw) translateY(-6px)}
+  85%{transform:translateX(46vw) translateY(-6px)}
+  100%{transform:translateX(60vw) translateY(0)}
+}
+/* 身体整体轻微起伏 */
+.runner-body{
+  transform-origin:60px 140px;
+  animation:bob .42s ease-in-out infinite alternate;
+}
+@keyframes bob{
+  from{transform:translateY(0) rotate(-2deg)}
+  to{transform:translateY(-5px) rotate(2deg)}
+}
+/* 腿摆动 */
+.leg{transform-origin:60px 108px}
+.leg-back{animation:legBack .42s ease-in-out infinite alternate}
+.leg-front{animation:legFront .42s ease-in-out infinite alternate}
+@keyframes legBack{from{transform:rotate(16deg)}to{transform:rotate(-18deg)}}
+@keyframes legFront{from{transform:rotate(-18deg)}to{transform:rotate(16deg)}}
+/* 手臂摆动 */
+.arm{transform-origin:60px 78px}
+.arm-back{animation:legFront .42s ease-in-out infinite alternate}
+.arm-front{animation:legBack .42s ease-in-out infinite alternate}
+
+/* 手绘线条与填色 */
+.runner .ink{stroke:#2f2f2f;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.runner .hair{fill:#6b4a32;stroke:#4a3528;stroke-width:2.2}
+.runner .skin{fill:#fff7e8;stroke:#2f2f2f;stroke-width:2.6}
+.runner .dress{fill:#f2c84b;stroke:none}
+.runner .eye{fill:#7a5235}
+.runner .blush{fill:#f4b7a6;opacity:.72}
+.runner .glasses{stroke-width:1.8}
+
+/* 速度线 */
+.speed-lines{position:absolute;left:0;bottom:32%;transform:translateX(6vw)}
+.speed-lines i{
+  display:block;height:3px;border-radius:3px;background:rgba(90,110,60,.45);
+  margin:9px 0;animation:zap .5s ease-in-out infinite alternate;
+}
+.speed-lines i:nth-child(1){width:34px;animation-delay:0s}
+.speed-lines i:nth-child(2){width:22px;animation-delay:.12s}
+.speed-lines i:nth-child(3){width:40px;animation-delay:.06s}
+.speed-lines i:nth-child(4){width:18px;animation-delay:.18s}
+@keyframes zap{from{transform:translateX(10px);opacity:.3}to{transform:translateX(-8px);opacity:.75}}
+
+/* 底部 UI：进度条 */
+.loader-ui{
+  position:relative;z-index:2;margin-top:auto;
+  padding:22px 26px 34px;text-align:center;
+  background:linear-gradient(transparent,rgba(251,248,238,.85) 40%,#fbf8ee);
+}
+.loader-title{
+  font-family:Georgia,serif;font-size:clamp(20px,2.4vw,30px);font-weight:700;
+  color:#4a5f2c;letter-spacing:.04em;margin-bottom:14px;
+}
+.loader-title span{
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:clamp(12px,1.2vw,15px);font-weight:400;color:#7a8a55;letter-spacing:.08em;
+}
+.loader-bar{
+  width:min(360px,72vw);height:12px;margin:0 auto 10px;
+  border:2.5px solid #5a7036;border-radius:20px;background:#fff;
+  overflow:hidden;box-shadow:0 2px 0 rgba(90,112,54,.25);
+}
+.loader-fill{
+  height:100%;width:0%;border-radius:20px;
+  background:repeating-linear-gradient(45deg,#b9c65a 0 10px,#a9bb4e 10px 20px);
+  transition:width .12s linear;
+}
+.loader-pct{
+  font-family:Georgia,serif;font-size:15px;color:#5a7036;font-weight:700;margin-bottom:8px;
+}
+.loader-tip{
+  font-size:clamp(11px,1.1vw,13px);color:#93a06e;letter-spacing:.1em;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .loader-bg,.runner,.runner-body,.leg,.arm,.speed-lines i{animation:none}
+}

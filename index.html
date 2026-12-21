@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>董倩莲 · 简历与作品集</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/loader.css" />
+</head>
+<body>
+
+  <!-- ============ 游戏加载画面：手绘小人奔跑 ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-scene">
+      <img src="images/手绘公园背景.png" alt="" class="loader-bg" />
+      <!-- 手绘小人：棕褐长发、棕色眼睛、黄色裙子，奔跑 -->
+      <svg class="runner" viewBox="0 0 120 160" aria-label="奔跑的小人">
+        <g class="runner-body">
+          <!-- 头发后层 -->
+          <path class="hair" d="M34 50 Q29 27 48 19 Q62 12 77 20 Q93 29 87 51 Q93 76 85 100 L76 88 Q82 66 75 53 Q61 60 47 53 Q41 66 45 88 L36 100 Q28 75 34 50 Z"/>
+          <!-- 腿（后） -->
+          <g class="leg leg-back">
+            <path class="ink" d="M56 109 Q52 129 44 141" fill="none"/>
+            <path class="ink shoe" d="M44 141 l-10 4 q-2 3 3 3 l12 -3 z"/>
+          </g>
+          <!-- 腿（前） -->
+          <g class="leg leg-front">
+            <path class="ink" d="M64 109 Q72 125 66 139" fill="none"/>
+            <path class="ink shoe" d="M66 139 l-4 6 q1 4 6 2 l6 -6 z"/>
+          </g>
+          <!-- 黄色裙子 -->
+          <path class="dress" d="M43 74 Q60 68 77 74 L84 111 Q60 117 36 111 Z"/>
+          <path class="ink" d="M43 74 Q60 68 77 74 L84 111 Q60 117 36 111 Z" fill="none"/>
+          <path class="ink" d="M43 96 Q60 102 77 96" fill="none"/>
+          <!-- 手臂 -->
+          <path class="ink arm arm-back" d="M46 81 Q34 90 40 101" fill="none"/>
+          <path class="ink arm arm-front" d="M74 81 Q88 89 82 101" fill="none"/>
+          <!-- 脸 -->
+          <ellipse class="skin" cx="60" cy="49" rx="21" ry="20"/>
+          <!-- 刘海 -->
+          <path class="hair" d="M39 49 Q39 28 60 27 Q81 28 81 49 Q74 39 67 43 Q60 38 53 43 Q45 39 39 49 Z"/>
+          <!-- 棕色眼睛 -->
+          <ellipse class="eye" cx="52" cy="51" rx="3.2" ry="3.8"/>
+          <ellipse class="eye" cx="68" cy="51" rx="3.2" ry="3.8"/>
+          <!-- 眼镜 -->
+          <rect class="ink glasses" x="44.5" y="45.5" width="15" height="11" rx="5" fill="none"/>
+          <rect class="ink glasses" x="60.5" y="45.5" width="15" height="11" rx="5" fill="none"/>
+          <path class="ink glasses" d="M59.5 50 h1 M44.5 48 l-6 -2 M75.5 48 l6 -2" fill="none"/>
+          <!-- 腮红 -->
+          <circle class="blush" cx="45" cy="58" r="4"/>
+          <circle class="blush" cx="75" cy="58" r="4"/>
+          <!-- 微笑 -->
+          <path class="ink" d="M55 60 Q60 65 65 60" fill="none"/>
+        </g>
+      </svg>
+      <!-- 速度线 -->
+      <div class="speed-lines"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="loader-ui">
+      <div class="loader-title">doanan <span>· 正在奔向野餐垫</span></div>
+      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+      <div class="loader-pct" id="loaderPct">0%</div>
+      <div class="loader-tip">把我的简历和作品，铺开给你看</div>
+    </div>
+  </div>
+
+  <!-- 页面底色（场景外的暗绿） -->
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <!-- C4D 场景舞台：固定 3:2，图片与热点坐标始终对齐 -->
+  <main class="scene" id="scene">
+    <img class="scene-img" src="images/picnic-c4d.png" alt="蓝天草地上的野餐垫，散落着简历、作品、信封、手机与耳机盒" />
+
+    <!-- 场景内嵌：简历手账（贴在野餐垫上的简历板，内容丰富，点击整块打开 index01.html） -->
+    <div class="resume-paper" aria-hidden="true">
+      <span class="rp-tape"></span>
+      <span class="rp-clip"></span>
+      <div class="rp-head">
+        <span class="rp-face">
+          <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="30" fill="#fbf3dd"/>
+            <path d="M12 32 C11 15 20 9 30 9 C40 9 49 15 48 32 C40 29 35 30 30 26 C25 30 20 29 12 32 Z" fill="#6b4a32"/>
+            <ellipse cx="30" cy="33" rx="15" ry="14" fill="#f9dcc0" stroke="#463122" stroke-width="1.8"/>
+            <path d="M17 30 C18 18 24 15 30 15 C36 15 42 18 43 30 C39 24 35 23 32 25 C30 21 26 22 24 25 C21 24 19 26 17 30 Z" fill="#6b4a32"/>
+            <rect x="18" y="29" width="11" height="8" rx="4" fill="none" stroke="#3f2f22" stroke-width="1.8"/>
+            <rect x="31" y="29" width="11" height="8" rx="4" fill="none" stroke="#3f2f22" stroke-width="1.8"/>
+            <path d="M29 32 h2" stroke="#3f2f22" stroke-width="1.6"/>
+            <circle cx="23.5" cy="33" r="1.7" fill="#7a5235"/><circle cx="36.5" cy="33" r="1.7" fill="#7a5235"/>
+            <path d="M25 39 Q30 43 35 39" fill="none" stroke="#463122" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="rp-id">
+          <b>董倩莲</b>
+          <i>RESUME · 个人简介</i>
+        </span>
+        <span class="rp-badge">NWU</span>
+      </div>
+      <p class="rp-bio">西北大学新闻传播学院<br>网络与新媒体（智能传播方向）· 大二</p>
+      <div class="rp-rule"></div>
+      <div class="rp-cols">
+        <div class="rp-col">
+          <h4>经历</h4>
+          <p>生态保护志愿活动<br>课程实践：写作 · 推文<br>网页 · 博客</p>
+          <h4>技能</h4>
+          <p>写作 / 剪映 / AI 工具<br>135 编辑 / 摄影</p>
+          <h4>兴趣</h4>
+          <p>短篇小说 · 听歌<br>乒乓球 · Y2K · 极简风</p>
+        </div>
+        <div class="rp-col">
+          <h4>作品</h4>
+          <p>01 AI 插画《送王船》<br>02 公众号推文<br>03 个人网页<br>04 个人博客</p>
+          <h4>推荐歌单</h4>
+          <p>♪ Ditto<br>♪ 才二十三<br>♪ 临安初雨</p>
+          <h4>联系</h4>
+          <p class="rp-mail">ssdd1234455@163.com</p>
+        </div>
+      </div>
+      <div class="rp-foot">✿ 点击翻开完整简历 →</div>
+    </div>
+
+    <!-- 场景内嵌：野餐垫上的信封（联系方式），点击由热点触发 -->
+    <div class="envelope" aria-hidden="true">
+      <span class="env-flap"></span>
+      <span class="env-seal">✉</span>
+      <span class="env-text">
+        <span class="env-to">To. 未来的你</span>
+        <span class="env-mail">ssdd1234455@163.com</span>
+      </span>
+    </div>
+
+    <!-- 场景内嵌：相机（拍照新技能）与伯恩山犬挂件 -->
+    <div class="mat-camera" aria-hidden="true">
+      <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="camBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fbf2dc"/><stop offset=".55" stop-color="#ecdcb8"/><stop offset="1" stop-color="#cdb588"/>
+          </linearGradient>
+          <linearGradient id="camTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#bccb9d"/><stop offset="1" stop-color="#7f9469"/>
+          </linearGradient>
+          <linearGradient id="camMetal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f4ead0"/><stop offset=".5" stop-color="#cbb68a"/><stop offset="1" stop-color="#8f7a52"/>
+          </linearGradient>
+          <radialGradient id="camLens" cx=".38" cy=".35" r=".75">
+            <stop offset="0" stop-color="#5b8b84"/><stop offset=".45" stop-color="#1f3d3e"/><stop offset="1" stop-color="#0a1617"/>
+          </radialGradient>
+          <linearGradient id="camGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7fa2ad"/><stop offset="1" stop-color="#22323c"/>
+          </linearGradient>
+          <radialGradient id="camShade" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="rgba(40,30,10,.45)"/><stop offset=".7" stop-color="rgba(40,30,10,.18)"/><stop offset="1" stop-color="rgba(40,30,10,0)"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="102" cy="146" rx="88" ry="12" fill="url(#camShade)"/>
+        <circle cx="22" cy="66" r="7" fill="none" stroke="url(#camMetal)" stroke-width="4"/>
+        <circle cx="180" cy="66" r="7" fill="none" stroke="url(#camMetal)" stroke-width="4"/>
+        <rect x="16" y="54" width="168" height="88" rx="20" fill="url(#camBody)" stroke="#4a4636" stroke-width="3.2"/>
+        <rect x="22" y="60" width="156" height="28" rx="14" fill="rgba(255,255,255,.28)"/>
+        <rect x="34" y="40" width="132" height="26" rx="10" fill="url(#camTop)" stroke="#4a4636" stroke-width="3"/>
+        <rect x="52" y="24" width="28" height="18" rx="7" fill="url(#camMetal)" stroke="#4a4636" stroke-width="3"/>
+        <rect x="58" y="27" width="16" height="5" rx="2.5" fill="rgba(255,255,255,.55)"/>
+        <rect x="128" y="27" width="40" height="21" rx="6" fill="#3f4b3d" stroke="#4a4636" stroke-width="3"/>
+        <rect x="133" y="31" width="30" height="13" rx="3" fill="url(#camGlass)"/>
+        <path d="M136 33 l10 0 l-7 9 l-4 0 z" fill="rgba(255,255,255,.35)"/>
+        <rect x="151" y="70" width="23" height="58" rx="11" fill="#d9a54f" stroke="#4a4636" stroke-width="3"/>
+        <rect x="155" y="76" width="6" height="44" rx="3" fill="rgba(255,255,255,.30)"/>
+        <circle cx="100" cy="99" r="43" fill="url(#camMetal)" stroke="#3b382c" stroke-width="3.4"/>
+        <circle cx="100" cy="99" r="34" fill="#f4ead0" stroke="#4a4636" stroke-width="3"/>
+        <circle cx="100" cy="99" r="27" fill="url(#camLens)" stroke="#2a2a24" stroke-width="3"/>
+        <circle cx="100" cy="99" r="12" fill="#0a1414" stroke="#3d5a56" stroke-width="2"/>
+        <path d="M81 88 a23 23 0 0 1 18 -12" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="112" cy="111" r="3.2" fill="rgba(160,220,210,.55)"/>
+        <path d="M154 90 l2.2 5 5 2.2 -5 2.2 -2.2 5 -2.2 -5 -5 -2.2 5 -2.2 z" fill="rgba(255,250,230,.85)"/>
+        <rect x="62" y="130" width="42" height="6" rx="3" fill="rgba(90,70,40,.28)"/>
+      </svg>
+    </div>
+    <div class="mat-charm" aria-hidden="true">
+      <svg viewBox="0 0 140 180" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="charmMetal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fbf3dd"/><stop offset=".5" stop-color="#c9b58b"/><stop offset="1" stop-color="#8d7a55"/>
+          </linearGradient>
+          <linearGradient id="charmDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4a433a"/><stop offset="1" stop-color="#221f1b"/>
+          </linearGradient>
+          <linearGradient id="charmWhite" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#e6dfcf"/>
+          </linearGradient>
+          <linearGradient id="charmTan" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e0a468"/><stop offset="1" stop-color="#b5723c"/>
+          </linearGradient>
+          <radialGradient id="charmShade" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="rgba(40,30,10,.42)"/><stop offset=".7" stop-color="rgba(40,30,10,.16)"/><stop offset="1" stop-color="rgba(40,30,10,0)"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="72" cy="164" rx="44" ry="9" fill="url(#charmShade)"/>
+        <circle cx="70" cy="17" r="11" fill="none" stroke="url(#charmMetal)" stroke-width="5"/>
+        <circle cx="70" cy="36" r="5" fill="none" stroke="url(#charmMetal)" stroke-width="3.5"/>
+        <path d="M100 142 q14 -6 10 -20" fill="none" stroke="#2a2622" stroke-width="9" stroke-linecap="round"/>
+        <ellipse cx="70" cy="122" rx="33" ry="31" fill="url(#charmDark)" stroke="#1e1b18" stroke-width="2.5"/>
+        <path d="M56 102 Q70 96 84 102 Q86 124 70 132 Q54 124 56 102 Z" fill="url(#charmWhite)"/>
+        <ellipse cx="56" cy="147" rx="10" ry="7" fill="url(#charmWhite)" stroke="#cfc6b2" stroke-width="1.5"/>
+        <ellipse cx="84" cy="147" rx="10" ry="7" fill="url(#charmWhite)" stroke="#cfc6b2" stroke-width="1.5"/>
+        <path d="M53 147 v3 M59 147 v3 M81 147 v3 M87 147 v3" stroke="#b8ad98" stroke-width="1.4" stroke-linecap="round"/>
+        <ellipse cx="43" cy="82" rx="11" ry="19" transform="rotate(14 43 82)" fill="#26221f"/>
+        <ellipse cx="97" cy="82" rx="11" ry="19" transform="rotate(-14 97 82)" fill="#26221f"/>
+        <circle cx="70" cy="74" r="31" fill="url(#charmDark)" stroke="#1e1b18" stroke-width="2.5"/>
+        <ellipse cx="57" cy="61" rx="7" ry="4.5" fill="url(#charmTan)"/>
+        <ellipse cx="83" cy="61" rx="7" ry="4.5" fill="url(#charmTan)"/>
+        <ellipse cx="48" cy="82" rx="9" ry="6" fill="url(#charmTan)" opacity=".9"/>
+        <ellipse cx="92" cy="82" rx="9" ry="6" fill="url(#charmTan)" opacity=".9"/>
+        <path d="M70 49 Q62 60 58 78 Q70 92 82 78 Q78 60 70 49 Z" fill="url(#charmWhite)"/>
+        <ellipse cx="70" cy="86" rx="14" ry="11" fill="url(#charmWhite)"/>
+        <ellipse cx="70" cy="79" rx="5.2" ry="3.8" fill="#1f1c19"/>
+        <path d="M70 83 v5 M62 88 q8 6 16 0" fill="none" stroke="#2a2622" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="57" cy="73" r="4.2" fill="#1b1714"/><circle cx="58.4" cy="71.6" r="1.5" fill="#fff"/>
+        <circle cx="83" cy="73" r="4.2" fill="#1b1714"/><circle cx="84.4" cy="71.6" r="1.5" fill="#fff"/>
+        <path d="M48 58 q10 -14 26 -15" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- 场景内嵌：GitHub 小盒子（点击打开仓库） -->
+    <div class="mat-repo" aria-hidden="true">
+      <svg viewBox="0 0 170 176" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="repoTop" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fdf2d2"/><stop offset="1" stop-color="#efd9a4"/>
+          </linearGradient>
+          <linearGradient id="repoFront" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f0d59c"/><stop offset="1" stop-color="#dcb878"/>
+          </linearGradient>
+          <linearGradient id="repoSide" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d3af70"/><stop offset="1" stop-color="#b98f52"/>
+          </linearGradient>
+          <linearGradient id="repoRibbon" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#9fb57c"/><stop offset="1" stop-color="#6f8750"/>
+          </linearGradient>
+          <radialGradient id="repoShade" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="rgba(40,30,10,.45)"/><stop offset=".7" stop-color="rgba(40,30,10,.18)"/><stop offset="1" stop-color="rgba(40,30,10,0)"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="86" cy="160" rx="66" ry="13" fill="url(#repoShade)"/>
+
+        <!-- 盒内（打开的暗部） -->
+        <polygon points="24,70 86,42 148,70 86,100" fill="#5a4526"/>
+        <polygon points="30,70 86,46 142,70 86,96" fill="#7a5f36"/>
+        <!-- 盒子里的光与星星 -->
+        <g class="repo-glow">
+          <circle cx="86" cy="70" r="20" fill="rgba(255,236,170,.38)"/>
+          <path d="M86 54 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" fill="#fff2c0"/>
+          <circle cx="62" cy="62" r="2.6" fill="#ffe9a8"/>
+          <circle cx="112" cy="60" r="2.2" fill="#ffe9a8"/>
+        </g>
+
+        <!-- 盒身 -->
+        <polygon points="24,70 86,100 86,156 24,124" fill="url(#repoFront)" stroke="#4a3a22" stroke-width="3.2" stroke-linejoin="round"/>
+        <polygon points="86,100 148,70 148,124 86,156" fill="url(#repoSide)" stroke="#4a3a22" stroke-width="3.2" stroke-linejoin="round"/>
+        <!-- 正面 GitHub 贴纸 -->
+        <g transform="translate(35 83) skewY(25)">
+          <rect x="0" y="0" width="40" height="17" rx="5" fill="#fffaf0" stroke="#6b5636" stroke-width="2"/>
+          <text x="20" y="12.5" text-anchor="middle" font-family="Georgia, serif" font-size="9.6" font-weight="700" fill="#3f3323">GitHub</text>
+        </g>
+        <!-- 侧面代码小标 -->
+        <g transform="translate(101 88) skewY(-25)">
+          <rect x="0" y="0" width="30" height="15" rx="4" fill="rgba(255,250,238,.22)" stroke="rgba(255,248,226,.55)" stroke-width="1.4"/>
+          <text x="15" y="11" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="#fff6df">&lt;/&gt;</text>
+        </g>
+        <!-- 环绕丝带 -->
+        <polygon points="24,97 86,128 86,137 24,105.5" fill="url(#repoRibbon)"/>
+        <polygon points="86,128 148,97 148,105.5 86,137" fill="#617846"/>
+        <path d="M24 97 L86 128 L148 97" fill="none" stroke="rgba(40,50,25,.35)" stroke-width="1.6"/>
+        <!-- 小星星 -->
+        <path d="M40 124 l2.4 5.4 5.4 2.4 -5.4 2.4 -2.4 5.4 -2.4 -5.4 -5.4 -2.4 5.4 -2.4 z" fill="#fff4cf" opacity=".9"/>
+
+        <!-- 盒盖（悬停掀开） -->
+        <g class="repo-lid">
+          <polygon points="24,62 86,90 148,60 86,34" fill="url(#repoTop)" stroke="#4a3a22" stroke-width="3.2" stroke-linejoin="round"/>
+          <polygon points="24,62 86,90 86,100 24,72" fill="#e6c88e" stroke="#4a3a22" stroke-width="3.2" stroke-linejoin="round"/>
+          <polygon points="86,90 148,60 148,70 86,100" fill="#c9a264" stroke="#4a3a22" stroke-width="3.2" stroke-linejoin="round"/>
+          <!-- 顶部丝带与蝴蝶结 -->
+          <polygon points="67,50 86,42 106,50 87,58" fill="url(#repoRibbon)" opacity=".95"/>
+          <path d="M86 50 C74 34 58 40 70 52 C76 57 82 54 86 50 Z" fill="url(#repoRibbon)" stroke="#3f4d2c" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M86 50 C98 34 114 40 102 52 C96 57 90 54 86 50 Z" fill="url(#repoRibbon)" stroke="#3f4d2c" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="86" cy="50" r="6" fill="#8ea468" stroke="#3f4d2c" stroke-width="2.4"/>
+        </g>
+      </svg>
+    </div>
+    <div class="repo-tag" aria-hidden="true">GitHub 仓库 ↗</div>
+
+    <!-- 场景内嵌：手机旁的提示小签 -->
+    <div class="phone-tag" aria-hidden="true">▶ 2 个 AI 短视频</div>
+
+    <!-- ============ 可交互热点（透明，hover 出光圈）—— 只保留文档里有内容的物品 ============ -->
+    <!-- 简历手账：点击直接打开原来的简历页 index01.html -->
+    <a class="hotspot" href="index01.html" style="--x:34.2%; --y:64.6%; --s:180px;" data-tip="点击翻开完整简历 →" aria-label="打开简历页"></a>
+    <!-- 三张拍立得：作品 01/02/03 -->
+    <button class="hotspot" style="--x:47%; --y:56%; --s:52px;" data-tip="作品 01 · 送王船（AI插画）" data-modal="work1" aria-label="作品一"></button>
+    <button class="hotspot" style="--x:50%; --y:58%; --s:52px;" data-tip="作品 02 · 笔记推文" data-modal="work2" aria-label="作品二"></button>
+    <button class="hotspot" style="--x:53%; --y:60%; --s:52px;" data-tip="作品 03 · 理论档案网页" data-modal="work3" aria-label="作品三"></button>
+    <!-- 笔记本：作品 04 个人博客 -->
+    <button class="hotspot" style="--x:62%; --y:77%; --s:100px;" data-tip="作品 04 · 个人博客 doanan" data-modal="work4" aria-label="作品四"></button>
+    <!-- 手机：两个 AI 短视频 -->
+    <button class="hotspot" style="--x:66%; --y:59%; --s:105px;" data-tip="点击播放 → 两个 AI 短视频" data-modal="videos" aria-label="AI短视频"></button>
+    <!-- 信封：联系方式 -->
+    <button class="hotspot" style="--x:29.5%; --y:81.7%; --s:100px;" data-tip="拆开信封 → 联系方式" data-modal="contact" aria-label="联系方式"></button>
+    <!-- 耳机盒：兴趣 + 推荐歌单 -->
+    <button class="hotspot" style="--x:39%; --y:80%; --s:60px;" data-tip="点击 → 兴趣 &amp; 推荐歌单" data-modal="music" aria-label="兴趣与歌单"></button>
+    <!-- 技能：落在简历纸下方空白处 -->
+    <button class="hotspot" style="--x:47%; --y:72%; --s:54px;" data-tip="点击 → 技能清单" data-modal="skills" aria-label="技能清单"></button>
+    <!-- 相机：摄影作品（拍照技能） -->
+    <button class="hotspot cam" style="--x:74.4%; --y:70.2%; --s:112px;" data-tip="点击 → 我拍的照片" data-modal="photos" aria-label="摄影作品"></button>
+    <!-- 伯恩山犬挂件 -->
+    <button class="hotspot charm soft" style="--x:47.4%; --y:81.6%; --s:78px;" data-tip="伯恩山犬挂件" aria-label="伯恩山犬挂件"></button>
+    <!-- GitHub 小盒子：点击打开我的仓库 -->
+    <a class="hotspot repo" href="https://github.com/doanan11/assignment5" target="_blank" rel="noopener" style="--x:75.6%; --y:83.6%; --s:96px;" data-tip="点开小盒子 → 我的 GitHub 仓库" aria-label="打开 GitHub 仓库"></a>
+  </main>
+
+  <!-- three.js 粒子画布（光斑 + 花瓣） -->
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+
+  <!-- 暗角 -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- 标题 -->
+  <header class="site-head">
+    <p class="kicker">a little picnic with my work</p>
+    <h1 class="title">doanan</h1>
+    <p class="subtitle">董倩莲的简历 &amp; 作品集</p>
+  </header>
+
+  <!-- 导航：进入各详情页 -->
+  <nav class="site-nav">
+    <a href="index01.html">简历</a>
+    <a href="index02.html">作品集</a>
+    <a href="index03.html">技能</a>
+    <a href="index04.html">联系</a>
+    <a href="index05.html">关于</a>
+    <a href="index06.html">全文</a>
+  </nav>
+
+  <!-- 悬停提示 -->
+  <div class="tooltip" id="tooltip"></div>
+
+  <!-- 详情弹窗 -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal-card" id="modalCard">
+      <button class="modal-close" id="modalClose">×</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/three.min.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/loader.js"></script>
+</body>
+</html>

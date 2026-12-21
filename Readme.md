@@ -10,7 +10,7 @@
 
 - **网站（GitHub Pages）**：https://doanan11.github.io/assignment5/
 - **GitHub 仓库**：https://github.com/doanan11/assignment5
-- **首页上的仓库入口**：野餐垫右下角的 GitHub 小盒子，点击（或点开盒子）直接进入仓库
+- **首页上的仓库入口**：野餐垫正中间的 GitHub 小盒子（系着“仓库 ↗”吊牌），点击（或点开盒子）直接进入仓库
 
 ## 项目概览
 
@@ -18,18 +18,18 @@
 - **视角**：斜俯视的 3D 场景，先看到蓝天、白云、树林与草地，野餐垫平铺其上，物品散落垫上
 - **技术**：HTML + CSS + JavaScript + three.js（光斑 / 花瓣 / 视差粒子）
 - **风格**：C4D / Blender 渲染质感，暖黄绿自然色调，真实材质与光影
-- **内容**：1 份简历（手账卡 + 简笔画头像）+ 4 个代表作 + 2 个 AI 短视频 + 5 张摄影作品 + 技能 / 联系 / 关于 + GitHub 仓库小盒子
+- **内容**：1 份简历（手账卡 + 本人手绘简笔画自画像）+ 4 个代表作 + 2 个 AI 短视频 + 5 张摄影作品 + 技能 / 联系 / 关于 + GitHub 仓库小盒子
 
 ## 目录结构
 
 ```
 assignment5/
 ├── index.html          # 首页：野餐垫场景（简历手账 / 信封 / 手机 / 相机 / GitHub 小盒子）
-├── index01.html        # 简历详情（简笔画笑容头像）
+├── index01.html        # 简历详情（本人手绘简笔画自画像）
 ├── index02.html        # 作品集（4 个作品 + 2 个 AI 短视频 + 5 张摄影作品）
 ├── index03.html        # 技能清单 + 兴趣 + 推荐歌单
 ├── index04.html        # 联系我（含 GitHub 仓库卡片）
-├── index05.html        # 关于我（简笔画头像 + GitHub 仓库卡片）
+├── index05.html        # 关于我（简笔画自画像头像 + GitHub 仓库卡片）
 ├── index06.html        # 文档原文全文 + 摄影作品 + GitHub 仓库卡片
 ├── css/
 │   ├── style.css       # 首页样式（场景 / 热点 / 简历手账 / GitHub 小盒子 / 弹窗）
@@ -42,7 +42,7 @@ assignment5/
 │   └── loader.js       # 加载动画控制
 ├── images/
 │   ├── picnic-c4d.png          # 野餐场景主图
-│   ├── avatar-doodle.svg       # 简笔画笑容头像（棕发、圆框眼镜、黄裙）
+│   ├── avatar-sketch.png       # 本人手绘简笔画自画像头像（裁掉绘图界面，暖棕墨线）
 │   ├── 送王船插画.jpg          # 作品 01 真实插画
 │   ├── work-wechat-cover.jpg   # 作品 02 推文封面
 │   ├── work-web.jpg            # 作品 03 网页截图

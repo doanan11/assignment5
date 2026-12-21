@@ -13,11 +13,11 @@
 - ✅ three.js 本地化：js/three.min.js
 - ✅ 8 个 md 文档
 - ✅ preview.png 预览图
-- ✅ 简笔画笑容头像（images/avatar-doodle.svg）
+- ✅ 本人手绘简笔画自画像头像（images/avatar-sketch.png，从原始截图裁出）
 - ✅ 首页简历手账（内容丰富，点击打开 index01.html）
 - ✅ 耳机盒推荐歌单：《Ditto》《才二十三》《临安初雨》
 - ✅ 5 张摄影作品（images/photos/，相机弹窗 + 作品集页 + 全文页）
-- ✅ GitHub 小盒子（点击打开仓库）与各页仓库链接
+- ✅ GitHub 小盒子（垫子正中，点击打开仓库）与各页仓库链接
 - ✅ 已推送 GitHub 仓库并开启 GitHub Pages
 
 ## 在线地址

@@ -79,7 +79,7 @@ body{
 
 .rp-head{display:flex;align-items:center;gap:.34cqw}
 .rp-face{width:1.5cqw;height:1.5cqw;flex:none;border-radius:50%;overflow:hidden;border:.1cqw solid #6b4a32;box-shadow:0 .06cqw .12cqw rgba(50,35,10,.3)}
-.rp-face svg{display:block;width:100%;height:100%}
+.rp-face img{display:block;width:100%;height:100%;object-fit:cover}
 .rp-id{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .rp-id b{font-size:1.12cqw;letter-spacing:.08em;font-weight:700;color:#463322;white-space:nowrap}
 .rp-id i{font-family:Georgia,serif;font-style:normal;font-size:.34cqw;letter-spacing:.14em;color:#8a6f42;margin-top:.08cqw}
@@ -144,7 +144,7 @@ body{
 /* ============ 场景内嵌：相机 + 伯恩山犬挂件 ============ */
 .mat-camera,.mat-charm{position:absolute;pointer-events:none;z-index:3;will-change:transform}
 .mat-camera{
-  left:74.4%;top:70.2%;width:8cqw;
+  left:75.6%;top:77%;width:8cqw;
   transform:translate(-50%,-50%) rotate(-4deg);
   filter:saturate(.94) drop-shadow(0 .35cqw .45cqw rgba(55,38,12,.35));
   transition:transform .35s cubic-bezier(.2,.8,.25,1),filter .35s;
@@ -166,7 +166,7 @@ body{
 
 /* ============ 场景内嵌：GitHub 小盒子 ============ */
 .mat-repo{
-  position:absolute;left:75.6%;top:84%;width:5.3cqw;pointer-events:none;z-index:3;will-change:transform;
+  position:absolute;left:49.5%;top:70.8%;width:6.2cqw;pointer-events:none;z-index:3;will-change:transform;
   transform:translate(-50%,-50%) rotate(2deg);
   filter:drop-shadow(0 .32cqw .42cqw rgba(55,38,12,.36));
   transition:transform .4s cubic-bezier(.2,.8,.25,1),filter .4s;
@@ -180,16 +180,6 @@ body{
   filter:drop-shadow(0 .55cqw .65cqw rgba(55,38,12,.4));
 }
 .scene:has(.hotspot.repo:hover) .repo-lid{transform:translateY(-13px) rotate(-8deg)}
-.repo-tag{
-  position:absolute;left:75.4%;top:77.5%;transform:translate(-50%,-50%) rotate(-2deg);
-  padding:.2cqw .46cqw;border-radius:2cqw;white-space:nowrap;
-  background:rgba(58,77,46,.9);color:#fff7e2;
-  font-size:.4cqw;font-weight:700;letter-spacing:.04em;
-  border:1px solid rgba(255,244,210,.45);
-  box-shadow:0 .25cqw .5cqw rgba(40,30,10,.3);
-  pointer-events:none;z-index:3;
-}
-
 /* ============ 场景内嵌：手机旁 AI 短视频小签 ============ */
 .phone-tag{
   position:absolute;left:68%;top:49.4%;transform:translate(-50%,-50%) rotate(3deg);

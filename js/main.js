@@ -12,9 +12,9 @@
 
   /* ---------- 弹窗内容：文字为原文照抄；作品配真实图片与可打开入口 ---------- */
   const content = {
-    /* 原文[1][2][3]：个人简介 / 联系方式 / 邮箱 */
+    /* 原文[1][2][3]：个人简历 / 联系方式 / 邮箱 */
     resume: `
-      <h3>董倩莲</h3><span class="tag">个人简介</span>
+      <h3>董倩莲</h3><span class="tag">个人简历</span>
       <p>董倩莲，西北大学新闻传播学院网络与新媒体专业智能传播方向的大二学生。</p>
       <p>联系方式：手机号/微信号/QQ号</p>
       <p>写信给我（邮箱）：<a href="mailto:ssdd1234455@163.com">ssdd1234455@163.com</a></p>
@@ -179,6 +179,7 @@
 
   /* ---------- 场景轻微视差（含 3:2 居中，不破坏热点对齐） ---------- */
   window.addEventListener('mousemove', (e) => {
+    if (window.matchMedia('(max-width: 960px)').matches) return;
     const x = (e.clientX / window.innerWidth - 0.5) * 2;
     const y = (e.clientY / window.innerHeight - 0.5) * 2;
     scene.style.transform = `translate(-50%,-50%) scale(1.06) translate(${x * -8}px, ${y * -6}px)`;

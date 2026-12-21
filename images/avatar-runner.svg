@@ -1,30 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 4 100 100" role="img" aria-label="加载页奔跑小人的简笔画头像">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="董倩莲的简笔画小人头像：棕褐长发、圆框眼镜、黄色连衣裙">
   <style>
-    .ink{stroke:#2f2f2f;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-    .hair{fill:#6b4a32;stroke:#4a3528;stroke-width:2.2}
-    .skin{fill:#fff7e8;stroke:#2f2f2f;stroke-width:2.6}
-    .dress{fill:#f2c84b;stroke:none}
+    .ink{stroke:#2f2f2f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .hair{fill:#6b4a32;stroke:#4a3528;stroke-width:2.6;stroke-linejoin:round}
+    .skin{fill:#fff7e8;stroke:#2f2f2f;stroke-width:3.2;stroke-linejoin:round}
+    .dress{fill:#f2c84b;stroke:#2f2f2f;stroke-width:3.2;stroke-linejoin:round}
     .eye{fill:#7a5235}
     .blush{fill:#f4b7a6;opacity:.72}
-    .glasses{stroke-width:1.8}
+    .glasses{stroke-width:2.2}
   </style>
-  <rect x="10" y="4" width="100" height="100" fill="#fdf8e9"/>
+  <defs>
+    <radialGradient id="avBg" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#fffaf0"/><stop offset=".72" stop-color="#fdf4e0"/><stop offset="1" stop-color="#f6e9cc"/>
+    </radialGradient>
+  </defs>
+  <rect width="160" height="160" fill="url(#avBg)"/>
 
-  <!-- 与加载页奔跑小人完全同一套造型：头发后层 / 黄裙 / 手臂 / 脸 / 刘海 / 棕眼 / 圆框眼镜 / 腮红 / 微笑 -->
-  <path class="hair" d="M34 50 Q29 27 48 19 Q62 12 77 20 Q93 29 87 51 Q93 76 85 100 L76 88 Q82 66 75 53 Q61 60 47 53 Q41 66 45 88 L36 100 Q28 75 34 50 Z"/>
-  <path class="dress" d="M43 74 Q60 68 77 74 L84 111 Q60 117 36 111 Z"/>
-  <path class="ink" d="M43 74 Q60 68 77 74 L84 111 Q60 117 36 111 Z" fill="none"/>
-  <path class="ink" d="M43 96 Q60 102 77 96" fill="none"/>
-  <path class="ink" d="M46 81 Q36 92 41 103" fill="none"/>
-  <path class="ink" d="M74 81 Q84 92 79 103" fill="none"/>
-  <ellipse class="skin" cx="60" cy="49" rx="21" ry="20"/>
-  <path class="hair" d="M39 49 Q39 28 60 27 Q81 28 81 49 Q74 39 67 43 Q60 38 53 43 Q45 39 39 49 Z"/>
-  <ellipse class="eye" cx="52" cy="51" rx="3.2" ry="3.8"/>
-  <ellipse class="eye" cx="68" cy="51" rx="3.2" ry="3.8"/>
-  <rect class="ink glasses" x="44.5" y="45.5" width="15" height="11" rx="5" fill="none"/>
-  <rect class="ink glasses" x="60.5" y="45.5" width="15" height="11" rx="5" fill="none"/>
-  <path class="ink glasses" d="M59.5 50 h1 M44.5 48 l-6 -2 M75.5 48 l6 -2" fill="none"/>
-  <circle class="blush" cx="45" cy="58" r="4"/>
-  <circle class="blush" cx="75" cy="58" r="4"/>
-  <path class="ink" d="M55 60 Q60 65 65 60" fill="none"/>
+  <!-- 长发后层：棕褐长卷发，垂到肩下 -->
+  <path class="hair" d="M80 16
+    C55 16 38 34 38 58
+    C38 76 34 94 30 112
+    C26 128 24 142 29 150
+    C34 156 43 153 47 146
+    C52 136 52 122 53 112
+    L54 124
+    C55 136 59 146 65 152
+    L95 152
+    C101 146 105 136 106 124
+    L107 112
+    C108 122 108 136 113 146
+    C117 153 126 156 131 150
+    C136 142 134 128 130 112
+    C126 94 122 76 122 58
+    C122 34 105 16 80 16 Z"/>
+
+  <!-- 细长脖子 -->
+  <rect class="skin" x="73" y="82" width="14" height="19" rx="5"/>
+
+  <!-- 黄色连衣裙：窄肩、细腰、下摆微张（瘦削身形） -->
+  <path class="dress" d="M67 100 C74 95 86 95 93 100 C93 105 88 108 87 112 L90 122 C93 133 99 145 102 155 L58 155 C61 145 67 133 70 122 L73 112 C72 108 67 105 67 100 Z"/>
+  <path d="M70 122 Q80 125 90 122" fill="none" stroke="#2f2f2f" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M75 131 Q76 143 74 152 M86 130 Q88 142 89 151" fill="none" stroke="rgba(178,128,32,.42)" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- 纤细手臂 -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M67 104 Q57 118 61 133" stroke="#2f2f2f" stroke-width="9.5"/>
+    <path d="M93 104 Q103 118 99 133" stroke="#2f2f2f" stroke-width="9.5"/>
+    <path d="M67 104 Q57 118 61 133" stroke="#fff7e8" stroke-width="4.6"/>
+    <path d="M93 104 Q103 118 99 133" stroke="#fff7e8" stroke-width="4.6"/>
+    <circle cx="61" cy="136" r="4.6" fill="#fff7e8" stroke="#2f2f2f" stroke-width="2.5"/>
+    <circle cx="99" cy="136" r="4.6" fill="#fff7e8" stroke="#2f2f2f" stroke-width="2.5"/>
+  </g>
+
+  <!-- 垂在肩前的两缕长发 -->
+  <path class="hair" d="M45 64 C41 86 42 108 47 128 C50 139 53 146 57 150 C53 136 52 116 54 98 C54 88 52 78 50 68 Z"/>
+  <path class="hair" d="M115 64 C119 86 118 108 113 128 C110 139 107 146 103 150 C107 136 108 116 106 98 C106 88 108 78 110 68 Z"/>
+  <path d="M52 44 Q56 27 76 22 M109 52 Q114 76 108 100" fill="none" stroke="#93694a" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+
+  <!-- 脸部：与加载页开场奔跑小人同一套造型（圆脸、刘海、棕眼、圆框眼镜、腮红、微笑） -->
+  <g transform="translate(80 63) scale(1.27) translate(-60 -49)">
+    <ellipse class="skin" cx="60" cy="49" rx="21" ry="20"/>
+    <path fill="#6b4a32" stroke="#4a3528" stroke-width="2.2" stroke-linejoin="round"
+      d="M39 49 Q39 28 60 27 Q81 28 81 49 Q74 39 67 43 Q60 38 53 43 Q45 39 39 49 Z"/>
+    <ellipse class="eye" cx="52" cy="51" rx="3.1" ry="3.7"/>
+    <ellipse class="eye" cx="68" cy="51" rx="3.1" ry="3.7"/>
+    <circle cx="51" cy="49.7" r="0.9" fill="#fff" opacity=".8"/>
+    <circle cx="67" cy="49.7" r="0.9" fill="#fff" opacity=".8"/>
+    <rect class="ink glasses" x="44.5" y="45.5" width="15" height="11" rx="5" fill="rgba(255,255,255,.32)"/>
+    <rect class="ink glasses" x="60.5" y="45.5" width="15" height="11" rx="5" fill="rgba(255,255,255,.32)"/>
+    <path class="ink glasses" d="M59.5 50 h1 M44.5 48 l-6 -2 M75.5 48 l6 -2" fill="none"/>
+    <circle class="blush" cx="45" cy="58" r="4"/>
+    <circle class="blush" cx="75" cy="58" r="4"/>
+    <path class="ink" d="M55 60 Q60 65.5 65 60" fill="none"/>
+  </g>
+
+  <!-- 发间小黄花（与旧版头像呼应） -->
+  <g transform="translate(112 48)">
+    <g fill="#ffe07a" stroke="#b98a2a" stroke-width="1.4">
+      <circle cx="0" cy="-5" r="3.4"/><circle cx="4.8" cy="-1.5" r="3.4"/><circle cx="3" cy="4.2" r="3.4"/>
+      <circle cx="-3" cy="4.2" r="3.4"/><circle cx="-4.8" cy="-1.5" r="3.4"/>
+    </g>
+    <circle r="2.6" fill="#f0a63c" stroke="#b98a2a" stroke-width="1.2"/>
+  </g>
 </svg>

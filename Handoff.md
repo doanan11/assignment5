@@ -13,7 +13,10 @@
 - ✅ three.js 本地化：js/three.min.js
 - ✅ 8 个 md 文档
 - ✅ preview.png 预览图
-- ✅ 加载页简笔画小人同款头像（images/avatar-runner.svg）
+- ✅ 个人简历页（index01）标题与文案统一为“个人简历”，全站“个人简介”已替换
+- ✅ 加载页简笔画小人同款头像（images/avatar-runner.svg，瘦削身形黄裙版：窄肩细腰、纤细手臂、长卷发）
+- ✅ 草地边牧小狗玩黄色小鸭（index.html 内联 .mat-dog，摇尾 / 歪头 / 眨眼 / 轻拍 / 爱心动效）
+- ✅ 手机 / 平板 / 电脑响应式（≤960px 纵向布局 + 快捷入口；加载页手机背景修复；热点 cqw 等比 + 最小 22px 触控）
 - ✅ 首页简历手账（内容丰富，点击打开 index01.html）
 - ✅ 耳机盒推荐歌单：《Ditto》《才二十三》《临安初雨》
 - ✅ 5 张摄影作品（images/photos/，相机弹窗 + 作品集页 + 全文页）
@@ -45,7 +48,9 @@ GitHub Pages 使用 `main` 分支根目录，推送后 1 分钟左右自动生�
 
 - 所有页面用相对路径引用资源，部署到子目录也能正常访问。
 - three.js 已本地化，无需联网。
-- 热点坐标依赖 `.scene` 的 3:2 比例，改动布局时需同步调整 `index.html` 里热点的 `--x` / `--y`。
+- 热点坐标依赖 `.scene` 的 3:2 比例，改动布局时需同步调整 `index.html` 里热点的 `--x` / `--y`；热点尺寸 `--s` 使用 `cqw`（按场景宽度等比），手机端最小 22px。
+- 响应式断点统一为 960px（`css/style.css`、`css/loader.css`、`js/main.js` 三处需同步）。
+- 小狗小黄鸭 SVG 在 `index.html` 的 `.mat-dog` 内，样式与动效在 `css/style.css`（`.mat-dog` / `@keyframes dd*`）。
 
 ## 联系方式
 

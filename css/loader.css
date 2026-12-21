@@ -111,6 +111,15 @@
   font-size:clamp(11px,1.1vw,13px);color:#93a06e;letter-spacing:.1em;
 }
 
+/* 手机竖屏：背景改为底部对齐，完整露出公园小路、树与花草（不再只看到天空） */
+@media (max-width:960px){
+  .loader-bg{width:112%;left:-6%;object-position:center 96%}
+  .runner{bottom:24%}
+  .speed-lines{display:none}
+  .loader-ui{padding:18px 20px 30px}
+  .loader-title{margin-bottom:12px}
+}
+
 @media (prefers-reduced-motion:reduce){
   .loader-bg,.runner,.runner-body,.leg,.arm,.speed-lines i{animation:none}
 }

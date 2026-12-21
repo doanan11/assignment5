@@ -219,9 +219,38 @@ a{color:#5e7a4a;text-decoration:underline;text-underline-offset:3px}
 .song-list .n{font-family:Georgia,serif;font-size:11px;font-weight:400;color:#a58a52;letter-spacing:.08em}
 .song-list li::after{content:"♪";margin-left:auto;color:#c2a25e;font-size:13px}
 
+/* 手机端适配：防止横向溢出，顶栏单行可横向滑动 */
+html{overflow-x:clip}
+body{overflow-x:clip}
+
 @media (max-width:640px){
-  .work{grid-template-columns:1fr;gap:14px}
-  .work .thumb{max-width:320px}
-  .topnav a{font-size:12px;padding:5px 10px}
-  .brand{font-size:17px}
+  .topbar{flex-wrap:wrap;gap:4px 10px;padding:10px 14px 8px}
+  .brand{font-size:18px}
+  .topnav{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:2px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .topnav::-webkit-scrollbar{display:none}
+  .topnav a{flex:none;white-space:nowrap;font-size:12.5px;padding:6px 12px}
+  .wrap{width:auto;margin:0 12px;padding:18px 0 56px}
+  .paper{padding:22px 18px;border-radius:12px;margin-bottom:18px}
+  .page-head{margin-bottom:6px}
+  .page-head h1{font-size:clamp(24px,7vw,32px)}
+  .page-head.with-avatar{gap:14px}
+  .avatar{width:78px;height:78px;border-width:2px}
+  .head-text .who{font-size:14px}
+  .divider{margin:14px 0 20px}
+  .sec-title{font-size:17px;margin:24px 0 10px}
+  p,ul.clean li{font-size:14px}
+  .work{grid-template-columns:1fr;gap:14px;padding:16px;border-radius:11px;margin-bottom:14px}
+  .work .thumb{max-width:100%}
+  .work h3{font-size:17px}
+  .work p{font-size:13.5px}
+  .work .meta{font-size:12.5px}
+  .work-links{gap:8px}
+  .wbtn{font-size:12.5px;padding:8px 14px}
+  .works-tip,.photo-lead{font-size:12.5px;padding:10px 13px}
+  .repo-card{padding:13px 14px;gap:10px}
+  .repo-card .rc-ico{width:36px;height:36px;font-size:17px;border-radius:10px}
+  .repo-card .rc-txt{min-width:0}
+  .contact-btns{gap:10px}
+  .btn{padding:11px 18px;font-size:13.5px}
+  .foot{padding:6px 8px 26px;line-height:2}
 }

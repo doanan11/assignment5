@@ -95,11 +95,13 @@
       </ul>
       <div class="playlist">
         <div class="pl-title">耳机里的推荐歌单</div>
+        <p class="pl-hint">♪ 点一下歌名就能在这里直接播放</p>
         <ol>
-          <li><span class="n">01</span><span class="song">《Ditto》</span><span class="wave"><i></i><i></i><i></i></span></li>
-          <li><span class="n">02</span><span class="song">《才二十三》</span><span class="wave"><i></i><i></i><i></i></span></li>
-          <li><span class="n">03</span><span class="song">《临安初雨》</span><span class="wave"><i></i><i></i><i></i></span></li>
+          <li class="pl-song" data-songid="2676664123" data-songname="Ditto" role="button" tabindex="0"><span class="n">01</span><span class="song">《Ditto》</span><span class="wave"><i></i><i></i><i></i></span></li>
+          <li class="pl-song" data-songid="2619125556" data-songname="才二十三" role="button" tabindex="0"><span class="n">02</span><span class="song">《才二十三》</span><span class="wave"><i></i><i></i><i></i></span></li>
+          <li class="pl-song" data-songid="424262164" data-songname="临安初雨" role="button" tabindex="0"><span class="n">03</span><span class="song">《临安初雨》</span><span class="wave"><i></i><i></i><i></i></span></li>
         </ol>
+        <div class="pl-player" id="plPlayer" aria-live="polite"></div>
       </div>`,
 
     /* 相机：摄影作品（5 张真实照片） */
@@ -141,9 +143,39 @@
   };
   content.phone = content.contact;
 
+  function stopMusic() {
+    const player = modalBody.querySelector('#plPlayer');
+    if (player) player.innerHTML = '';
+    modalBody.querySelectorAll('.pl-song.playing').forEach((el) => el.classList.remove('playing'));
+  }
+
   function closeModal() {
     modal.classList.remove('open');
     modalBody.querySelectorAll('video').forEach((v) => v.pause());
+    stopMusic();
+  }
+
+  /* ---------- 歌单播放：点击歌名加载网易云官方外链播放器 ---------- */
+  function playSong(li) {
+    const id = li.getAttribute('data-songid');
+    const name = li.getAttribute('data-songname');
+    if (!id) return;
+    const player = modalBody.querySelector('#plPlayer');
+    if (!player) return;
+    // 点当前正在播放的歌 → 收起播放器
+    if (li.classList.contains('playing')) {
+      stopMusic();
+      return;
+    }
+    modalBody.querySelectorAll('.pl-song.playing').forEach((el) => el.classList.remove('playing'));
+    li.classList.add('playing');
+    player.innerHTML =
+      '<div class="pl-player-head"><span>正在播放 · 《' + name + '》</span>' +
+      '<button type="button" class="pl-player-close" aria-label="关闭播放器">✕</button></div>' +
+      '<iframe class="pl-player-frame" frameborder="no" border="0" marginwidth="0" marginheight="0" ' +
+      'scrolling="no" title="网易云音乐播放器" ' +
+      'src="https://music.163.com/outchain/player?type=2&id=' + id + '&auto=1&height=66"></iframe>';
+    player.querySelector('.pl-player-close').addEventListener('click', stopMusic);
   }
 
   /* ---------- 悬停 tooltip ---------- */
@@ -162,11 +194,23 @@
     el.addEventListener('click', () => {
       const key = el.getAttribute('data-modal');
       if (!key || key === 'none' || !content[key]) return;
+      stopMusic();
       modalBody.innerHTML = content[key];
       modalCard.classList.toggle('wide', key === 'videos' || key === 'photos');
       modal.classList.add('open');
       tooltip.classList.remove('show');
     });
+  });
+
+  /* 点击歌名播放 / 键盘回车播放 */
+  modalBody.addEventListener('click', (e) => {
+    const song = e.target.closest('.pl-song');
+    if (song) playSong(song);
+  });
+  modalBody.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const song = e.target.closest('.pl-song');
+    if (song) { e.preventDefault(); playSong(song); }
   });
 
   modalClose.addEventListener('click', closeModal);

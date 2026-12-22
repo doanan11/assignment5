@@ -6,6 +6,17 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f7e7b0'/%3E%3Cg fill='%23f2c84b' stroke='%23b98a2a' stroke-width='2'%3E%3Ccircle cx='32' cy='16' r='9'/%3E%3Ccircle cx='46' cy='26' r='9'/%3E%3Ccircle cx='41' cy='43' r='9'/%3E%3Ccircle cx='23' cy='43' r='9'/%3E%3Ccircle cx='18' cy='26' r='9'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='7' fill='%236b7e52'/%3E%3C/svg%3E" />
   <title>技能 · 董倩莲</title>
   <link rel="stylesheet" href="css/pages.css" />
+  <style>
+    .song-list .pl-song{cursor:pointer;transition:background .2s,transform .2s;border-radius:8px}
+    .song-list .pl-song:hover,.song-list .pl-song:focus-visible{background:#f6ecd0;transform:translateX(2px);outline:none}
+    .song-list .pl-song.playing{background:linear-gradient(135deg,#fff9e8,#f3e3b8)}
+    .song-list .pl-song.playing b{color:#b07d1f}
+    .pl-player{margin-top:14px}
+    .pl-player:empty{display:none}
+    .pl-player-head{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:#6b7e52;margin:0 2px 8px}
+    .pl-player-close{border:0;background:rgba(107,126,82,.12);color:#6b7e52;width:22px;height:22px;line-height:22px;border-radius:50%;cursor:pointer;font-size:12px;padding:0}
+    .pl-player-frame{display:block;width:100%;height:86px;border:0;border-radius:8px;background:#fffaf0}
+  </style>
 </head>
 <body>
   <div class="topbar">
@@ -47,13 +58,42 @@
       </ul>
 
       <h2 class="sec-title">推荐歌单</h2>
+      <p style="font-size:12px;color:#9a885a;margin:-4px 0 10px">♪ 点一下歌名就能在这里直接播放</p>
       <ol class="song-list">
-        <li><span class="n">01</span><b>《Ditto》</b></li>
-        <li><span class="n">02</span><b>《才二十三》</b></li>
-        <li><span class="n">03</span><b>《临安初雨》</b></li>
+        <li class="pl-song" data-songid="2676664123" data-songname="Ditto" role="button" tabindex="0"><span class="n">01</span><b>《Ditto》</b></li>
+        <li class="pl-song" data-songid="2619125556" data-songname="才二十三" role="button" tabindex="0"><span class="n">02</span><b>《才二十三》</b></li>
+        <li class="pl-song" data-songid="424262164" data-songname="临安初雨" role="button" tabindex="0"><span class="n">03</span><b>《临安初雨》</b></li>
       </ol>
+      <div class="pl-player" id="plPlayer" aria-live="polite"></div>
     </section>
     <p class="foot">© 2026 董倩莲 · 简历 &amp; 作品集 · <a href="index.html">返回野餐垫</a> · <a href="https://github.com/doanan11/assignment5" target="_blank" rel="noopener">GitHub 仓库 ↗</a></p>
   </main>
+  <script>
+    (function () {
+      const player = document.getElementById('plPlayer');
+      function stop() {
+        player.innerHTML = '';
+        document.querySelectorAll('.pl-song.playing').forEach(function (el) { el.classList.remove('playing'); });
+      }
+      function play(li) {
+        if (li.classList.contains('playing')) { stop(); return; }
+        stop();
+        li.classList.add('playing');
+        var id = li.getAttribute('data-songid');
+        var name = li.getAttribute('data-songname');
+        player.innerHTML = '<div class="pl-player-head"><span>正在播放 · 《' + name + '》</span>' +
+          '<button type="button" class="pl-player-close" aria-label="关闭播放器">✕</button></div>' +
+          '<iframe class="pl-player-frame" frameborder="no" border="0" marginwidth="0" marginheight="0" scrolling="no" title="网易云音乐播放器" ' +
+          'src="https://music.163.com/outchain/player?type=2&id=' + id + '&auto=1&height=66"></iframe>';
+        player.querySelector('.pl-player-close').addEventListener('click', stop);
+      }
+      document.querySelectorAll('.pl-song').forEach(function (li) {
+        li.addEventListener('click', function () { play(li); });
+        li.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(li); }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
